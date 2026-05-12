@@ -1,0 +1,201 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Order Confirmed - MUBBY COLLECTION</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 50px;
+        background: #f5f5f5;
+      }
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        max-width: 500px;
+        margin: 0 auto;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+      .order-details {
+        text-align: left;
+        background: #f9f9f9;
+        padding: 15px;
+        border-radius: 8px;
+        margin: 20px 0;
+      }
+      button {
+        background: #25d366;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 10px;
+      }
+      button:hover {
+        background: #128c7e;
+      }
+      .auto-send {
+        background: #075e54;
+      }
+      .timer {
+        font-size: 24px;
+        font-weight: bold;
+        color: #075e54;
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>✅ Order Confirmed!</h1>
+      <p>Thank you for shopping with <strong>MUBBY COLLECTION</strong></p>
+
+      <div class="order-details" id="orderDetails">
+        Loading order details...
+      </div>
+
+      <p>Click the button below to send your order to us on WhatsApp:</p>
+
+      <button onclick="sendToWhatsApp()">📱 Send Order on WhatsApp</button>
+
+      <p id="autoStatus" style="color: #888; margin-top: 20px"></p>
+    </div>
+
+    <script>
+      // Get order data from localStorage or URL parameters
+      function getOrderData() {
+        // Option 1: Get from URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+
+        // Option 2: Get from localStorage (if you saved it during checkout)
+        const savedOrder = localStorage.getItem("lastOrder");
+
+        if (savedOrder) {
+          return JSON.parse(savedOrder);
+        }
+
+        // Fallback: hardcoded for testing (remove in production)
+        return {
+          fullName: urlParams.get("name") || "Test Customer",
+          phone: urlParams.get("phone") || "2349169828254",
+          address: urlParams.get("address") || "12 Allen Avenue, Ikeja, Lagos",
+          total: urlParams.get("amount") || "75000",
+          reference: urlParams.get("reference") || "MUBBY_" + Date.now(),
+          cart: [{ name: "Valenso Watch", qty: 1, price: 75000 }],
+        };
+      }
+
+      function formatWhatsAppMessage(order) {
+        // Build items list
+        let itemsList = "";
+        order.cart.forEach((item) => {
+          itemsList += `${item.name} x${item.qty} - ₦${(item.price * item.qty).toLocaleString()}\n`;
+        });
+
+        const message = `
+🛍️ *NEW ORDER - MUBBY COLLECTION*
+
+*Customer Details:*
+Name: ${order.fullName}
+Phone: ${order.phone}
+Email: ${order.email || "Not provided"}
+
+*Order Reference:* ${order.reference}
+
+*Items Ordered:*
+${itemsList}
+
+*Total Amount:* ₦${parseInt(order.total).toLocaleString()}
+
+*Delivery Address:*
+${order.address}
+
+*Order Notes:*
+${order.notes || "None"}
+
+Please confirm my order and provide payment details. Thank you!
+            `.trim();
+
+        return message;
+      }
+
+      function sendToWhatsApp() {
+        const order = getOrderData();
+        const message = formatWhatsAppMessage(order);
+
+        // YOUR WHATSAPP NUMBER (replace with your actual number)
+        // Format: 234XXXXXXXXXX (NO plus sign, NO spaces)
+        const YOUR_NUMBER = "2349169828254";
+
+        const whatsappUrl = `https://wa.me/${YOUR_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        // Open WhatsApp
+        window.open(whatsappUrl, "_blank");
+
+        // Show confirmation
+        document.getElementById("autoStatus").innerHTML =
+          "✅ WhatsApp opened! Please send the message.";
+      }
+
+      function autoSendWhatsApp() {
+        const order = getOrderData();
+        const message = formatWhatsAppMessage(order);
+        const YOUR_NUMBER = "2349169828254";
+
+        // Try to open WhatsApp automatically
+        const whatsappUrl = `https://wa.me/${YOUR_NUMBER}?text=${encodeURIComponent(message)}`;
+
+        // Show countdown
+        let countdown = 3;
+        const timerElement = document.getElementById("autoStatus");
+        timerElement.innerHTML = `Opening WhatsApp in ${countdown} seconds...`;
+
+        const interval = setInterval(() => {
+          countdown--;
+          if (countdown > 0) {
+            timerElement.innerHTML = `Opening WhatsApp in ${countdown} seconds...`;
+          } else {
+            clearInterval(interval);
+            timerElement.innerHTML = "Opening WhatsApp...";
+            window.open(whatsappUrl, "_blank");
+          }
+        }, 1000);
+      }
+
+      // Display order details on page
+      function displayOrderDetails() {
+        const order = getOrderData();
+        const detailsDiv = document.getElementById("orderDetails");
+
+        let itemsHtml = '<ul style="margin: 0; padding-left: 20px;">';
+        order.cart.forEach((item) => {
+          itemsHtml += `<li>${item.name} x${item.qty} = ₦${(item.price * item.qty).toLocaleString()}</li>`;
+        });
+        itemsHtml += "</ul>";
+
+        detailsDiv.innerHTML = `
+                <strong>Order Reference:</strong> ${order.reference}<br><br>
+                <strong>Customer:</strong> ${order.fullName}<br>
+                <strong>Phone:</strong> ${order.phone}<br>
+                <strong>Address:</strong> ${order.address}<br><br>
+                <strong>Items:</strong><br>${itemsHtml}<br>
+                <strong>Total:</strong> ₦${parseInt(order.total).toLocaleString()}
+            `;
+      }
+
+      // Auto-open WhatsApp after 3 seconds
+      setTimeout(autoSendWhatsApp, 1000);
+
+      // Display order details
+      displayOrderDetails();
+
+      // Save order to localStorage for the webhook to use
+      // Then clear it after sending
+    </script>
+  </body>
+</html>

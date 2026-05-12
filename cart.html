@@ -3,225 +3,334 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cart — MUBBY COLLECTION Timepieces</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>MUBBY COLLECTION — Cart</title>
+
+    <link rel="stylesheet" href="mubby.css" />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+      rel="stylesheet"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
     />
-    <style>
-      .cart-empty {
-        text-align: center;
-        padding: 60px 20px;
-        color: var(--gray);
-      }
-      .cart-empty i {
-        font-size: 48px;
-        color: var(--g-500);
-        margin-bottom: 20px;
-        display: block;
-      }
-      .cart-empty h3 {
-        font-family: var(--font-display);
-        font-size: 28px;
-        font-weight: 300;
-        margin-bottom: 14px;
-        color: var(--white);
-      }
-      .cart-actions {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 32px;
-        flex-wrap: wrap;
-        gap: 16px;
-      }
-      .checkout-btn {
-        padding: 16px 40px;
-        background: var(--accent);
-        border: none;
-        color: var(--g-900);
-        font-family: var(--font-body);
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: 0.25s;
-      }
-      .checkout-btn:hover {
-        background: var(--g-300);
-        transform: translateY(-2px);
-      }
-    </style>
   </head>
+
   <body>
-    <header class="navbar" id="navbar">
+    <!-- NAVBAR -->
+    <header class="navbar">
       <div class="nav-container">
-        <div class="logo">VERD<span>ANT</span></div>
+        <div class="logo">MUBBY<span>COLLECTION</span></div>
+
         <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="shop.html">Collection</a></li>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="index.html">Product</a></li>
+          <li><a href="index.html#valenso">Contact</a></li>
         </ul>
+
         <div class="nav-icons">
-          <div class="cart-icon">
-            <a href="cart.html">
-              <i class="fa-solid fa-bag-shopping"></i>
-              <span id="cart-count" class="cart-count">0</span>
-            </a>
-          </div>
-          <i class="fa-brands fa-instagram"></i>
-          <i class="fa-solid fa-bars menu-toggle" id="menuToggle"></i>
+          <a href="cart.html" class="cart-icon">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="cart-count" class="cart-count">0</span>
+          </a>
         </div>
-      </div>
-      <div class="mobile-menu" id="mobileMenu">
-        <a href="index.html">Home</a>
-        <a href="shop.html">Collection</a>
-        <a href="#">About</a>
-        <a href="#">Contact</a>
       </div>
     </header>
 
-    <section class="cart-container">
-      <h2>Your Cart</h2>
-      <div id="cartItems"></div>
-      <h3>Total: <span id="cartTotal">₦0</span></h3>
-      <div class="cart-actions" id="cartActions" style="display: none">
-        <a href="shop.html" class="btn outline">← Continue Shopping</a>
-        <button class="checkout-btn">Proceed to Checkout</button>
+    <!-- CART SECTION -->
+    <section class="cart-page">
+      <h1 class="cart-title">Your Cart</h1>
+
+      <div id="cartItems" class="cart-items">
+        <!-- items will load here dynamically -->
+      </div>
+
+      <!-- SUMMARY -->
+      <div class="cart-summary">
+        <h3>Order Summary</h3>
+
+        <div class="summary-row">
+          <span>Total Items</span>
+          <span id="totalItems">0</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Total Price</span>
+          <span id="totalPrice">₦0</span>
+        </div>
+
+        <button class="checkout-btn">
+          <a href="checkout.html">Proceed to Checkout</a>
+        </button>
       </div>
     </section>
 
-    <footer class="footer">
-      <div class="footer-container">
-        <div class="footer-col brand-col">
-          <div class="footer-logo">VERD<span>ANT</span></div>
-          <p>
-            Luxury timepieces for those who value precision, craft, and enduring
-            style.
-          </p>
-        </div>
-        <div class="footer-col">
-          <h4>Navigate</h4>
-          <a href="index.html">Home</a>
-          <a href="shop.html">Collection</a>
-          <a href="#">Our Craft</a>
-          <a href="#">Contact</a>
-        </div>
-        <div class="footer-col">
-          <h4>Support</h4>
-          <a href="#">Shipping & Returns</a>
-          <a href="#">Watch Care</a>
-          <a href="#">FAQ</a>
-        </div>
-        <div class="footer-col">
-          <h4>Follow</h4>
-          <div class="footer-icons">
-            <i class="fa-brands fa-instagram"></i>
-            <i class="fa-brands fa-twitter"></i>
-            <i class="fa-brands fa-pinterest"></i>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2025 MUBBY COLLECTION Timepieces. All rights reserved.</p>
-      </div>
-    </footer>
-
     <script>
-      window.addEventListener("scroll", () => {
-        document
-          .getElementById("navbar")
-          .classList.toggle("scrolled", window.scrollY > 60);
-      });
-      document.getElementById("menuToggle").addEventListener("click", () => {
-        document.getElementById("mobileMenu").classList.toggle("open");
-      });
+      // ------------------------------
+      // CART SYSTEM - Fully functional
+      // ------------------------------
 
-      function getCart() {
-        return JSON.parse(localStorage.getItem("mubby collectionCart") || "[]");
-      }
-      function saveCart(cart) {
-        localStorage.setItem("mubby collectionCart", JSON.stringify(cart));
-      }
-      function parsePrice(str) {
-        return parseInt(str.replace(/[₦,]/g, "")) || 0;
-      }
-      function fmtPrice(n) {
-        return "₦" + n.toLocaleString("en-NG");
+      // Load cart from localStorage
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      // DOM elements
+      const cartItemsContainer = document.getElementById("cartItems");
+      const cartCountSpan = document.getElementById("cart-count");
+      const totalItemsSpan = document.getElementById("totalItems");
+      const totalPriceSpan = document.getElementById("totalPrice");
+
+      // Helper: Save cart to localStorage
+      function saveCart() {
+        localStorage.setItem("cart", JSON.stringify(cart));
       }
 
+      // Helper: Update all UI counters (cart count badge + summary)
+      function updateCartCounters() {
+        // Update cart icon badge
+        const totalQty = cart.reduce((sum, item) => sum + (item.qty || 0), 0);
+        if (cartCountSpan) cartCountSpan.textContent = totalQty;
+
+        // Update order summary totals
+        if (totalItemsSpan && totalPriceSpan) {
+          const itemCount = cart.reduce(
+            (sum, item) => sum + (item.qty || 0),
+            0,
+          );
+          const totalAmount = cart.reduce(
+            (sum, item) => sum + item.price * (item.qty || 0),
+            0,
+          );
+          totalItemsSpan.textContent = itemCount;
+          totalPriceSpan.textContent = `₦${totalAmount.toLocaleString()}`;
+        }
+      }
+
+      // Render cart items (main function)
       function renderCart() {
-        const cart = getCart();
-        const container = document.getElementById("cartItems");
-        const totalEl = document.getElementById("cartTotal");
-        const actions = document.getElementById("cartActions");
-        const countEl = document.getElementById("cart-count");
+        if (!cartItemsContainer) return;
 
-        const totalItems = cart.reduce((s, i) => s + i.qty, 0);
-        countEl.textContent = totalItems;
+        // Clear container
+        cartItemsContainer.innerHTML = "";
 
-        if (!cart.length) {
-          container.innerHTML = `
-          <div class="cart-empty">
-            <i class="fa-solid fa-bag-shopping"></i>
-            <h3>Your cart is empty</h3>
-            <p>Discover our collection and find your perfect timepiece.</p>
-            <br/><a href="shop.html" class="btn primary" style="margin-top:16px">Browse Collection</a>
-          </div>`;
-          totalEl.textContent = "₦0";
-          actions.style.display = "none";
+        // Empty cart state
+        if (cart.length === 0) {
+          cartItemsContainer.innerHTML = `
+            <div class="empty-cart-message">
+              <i class="fa-solid fa-bag-shopping" style="font-size: 48px; opacity: 0.5; margin-bottom: 16px; display: block;"></i>
+              <p>Your cart is empty.</p>
+              <p style="font-size: 14px; margin-top: 8px;">Add the Valenso watch from our shop page.</p>
+              <a href="index.html#valenso" style="display: inline-block; margin-top: 20px; background: #1f2a1e; color: white; padding: 10px 24px; border-radius: 40px; text-decoration: none;">Shop Now →</a>
+            </div>
+          `;
+          updateCartCounters();
           return;
         }
 
-        actions.style.display = "flex";
-        let total = 0;
-        container.innerHTML = cart
-          .map((item, idx) => {
-            const itemTotal = parsePrice(item.price) * item.qty;
-            total += itemTotal;
-            return `
-          <div class="cart-item">
-            <img src="${item.img}" width="90" height="90" style="border-radius:8px;object-fit:cover" alt="${item.name}"/>
-            <div>
-              <h5>${item.name}</h5>
-              <div class="qty-controls">
-                <button onclick="changeQty(${idx}, -1)">-</button>
-                <span>${item.qty}</span>
-                <button onclick="changeQty(${idx}, 1)">+</button>
-              </div>
-              <small style="color:var(--gray)">${item.price} each</small>
+        // Loop through cart items and create HTML
+        cart.forEach((item, index) => {
+          const itemTotal = (item.price || 75000) * (item.qty || 1);
+          const productName = item.name || "Valenso Watch";
+          const productPrice = item.price || 75000;
+          const productImage = item.image || "watch.jpg";
+
+          // Create cart item div
+          const cartItemDiv = document.createElement("div");
+          cartItemDiv.classList.add("cart-item");
+          cartItemDiv.setAttribute("data-index", index);
+
+          cartItemDiv.innerHTML = `
+            <div class="cart-left">
+              <img src="${productImage}" alt="${productName}" onerror="this.src='https://via.placeholder.com/100?text=Watch'"/>
             </div>
-            <strong>${fmtPrice(itemTotal)}</strong>
-            <button onclick="removeItem(${idx})"><i class="fa-solid fa-trash"></i></button>
-          </div>`;
-          })
-          .join("");
-        totalEl.textContent = fmtPrice(total);
+            <div class="cart-middle">
+              <h3>${productName}</h3>
+              <p class="price">₦${productPrice.toLocaleString()}</p>
+              <div class="cart-controls">
+                <button class="decrease-qty" data-index="${index}">−</button>
+                <span class="qty-display">${item.qty || 1}</span>
+                <button class="increase-qty" data-index="${index}">+</button>
+              </div>
+              <p class="item-total">
+                Total: ₦${itemTotal.toLocaleString()}
+              </p>
+            </div>
+            <div class="cart-right">
+              <button class="remove-btn" data-index="${index}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          `;
+
+          cartItemsContainer.appendChild(cartItemDiv);
+        });
+
+        // Attach event listeners to dynamically created buttons
+        attachCartItemEvents();
+
+        // Update summary and badge
+        updateCartCounters();
       }
 
-      function changeQty(idx, delta) {
-        const cart = getCart();
-        cart[idx].qty = Math.max(1, cart[idx].qty + delta);
-        saveCart(cart);
+      // Attach events for +, -, and remove buttons
+      function attachCartItemEvents() {
+        // Decrease quantity buttons
+        document.querySelectorAll(".decrease-qty").forEach((btn) => {
+          btn.removeEventListener("click", handleDecrease);
+          btn.addEventListener("click", handleDecrease);
+        });
+
+        // Increase quantity buttons
+        document.querySelectorAll(".increase-qty").forEach((btn) => {
+          btn.removeEventListener("click", handleIncrease);
+          btn.addEventListener("click", handleIncrease);
+        });
+
+        // Remove buttons
+        document.querySelectorAll(".remove-btn").forEach((btn) => {
+          btn.removeEventListener("click", handleRemove);
+          btn.addEventListener("click", handleRemove);
+        });
+      }
+
+      // Handlers
+      function handleDecrease(e) {
+        const btn = e.currentTarget;
+        const index = parseInt(btn.getAttribute("data-index"));
+        if (isNaN(index)) return;
+
+        if (cart[index]) {
+          const currentQty = cart[index].qty || 1;
+          if (currentQty > 1) {
+            cart[index].qty = currentQty - 1;
+          } else {
+            // If quantity becomes 0, remove item
+            cart.splice(index, 1);
+          }
+          saveCart();
+          renderCart(); // Re-render entire cart
+        }
+      }
+
+      function handleIncrease(e) {
+        const btn = e.currentTarget;
+        const index = parseInt(btn.getAttribute("data-index"));
+        if (isNaN(index)) return;
+
+        if (cart[index]) {
+          cart[index].qty = (cart[index].qty || 1) + 1;
+          saveCart();
+          renderCart(); // Re-render entire cart
+        }
+      }
+
+      function handleRemove(e) {
+        const btn = e.currentTarget;
+        const index = parseInt(btn.getAttribute("data-index"));
+        if (isNaN(index)) return;
+
+        cart.splice(index, 1);
+        saveCart();
+        renderCart(); // Re-render
+      }
+
+      // Also add a global function to sync if storage changes (for cross-tab)
+      function syncCartFromStorage() {
+        const freshCart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart = freshCart;
         renderCart();
       }
 
-      function removeItem(idx) {
-        const cart = getCart();
-        cart.splice(idx, 1);
-        saveCart(cart);
-        renderCart();
-      }
+      // Listen to storage events (if cart updated in another tab)
+      window.addEventListener("storage", (event) => {
+        if (event.key === "cart") {
+          syncCartFromStorage();
+        }
+      });
 
-      renderCart();
+      // Initial render when DOM loads
+      document.addEventListener("DOMContentLoaded", () => {
+        // Make sure we have the latest cart data
+        cart = JSON.parse(localStorage.getItem("cart")) || [];
+        renderCart();
+
+        // Optional: Listen for any custom cart-updated event (from index.html if needed)
+        window.addEventListener("cart-updated", () => {
+          cart = JSON.parse(localStorage.getItem("cart")) || [];
+          renderCart();
+        });
+      });
+
+      // Expose removeItem/increase/decrease legacy functions if any external calls (but not needed)
+      // For safety, also expose global helper to match potential inline onclick expectations
+      window.removeItem = function (index) {
+        if (typeof index === "number" && cart[index]) {
+          cart.splice(index, 1);
+          saveCart();
+          renderCart();
+        }
+      };
+
+      window.increaseQty = function (index) {
+        if (cart[index]) {
+          cart[index].qty = (cart[index].qty || 1) + 1;
+          saveCart();
+          renderCart();
+        }
+      };
+
+      window.decreaseQty = function (index) {
+        if (cart[index]) {
+          const currentQty = cart[index].qty || 1;
+          if (currentQty > 1) {
+            cart[index].qty = currentQty - 1;
+          } else {
+            cart.splice(index, 1);
+          }
+          saveCart();
+          renderCart();
+        }
+      };
     </script>
+
+    <!-- Ensure that product images and data are always consistent -->
+    <script>
+      // Additional patch: Ensure that if cart has malformed items, it gets fixed
+      (function validateCart() {
+        let stored = localStorage.getItem("cart");
+        if (stored) {
+          try {
+            let parsed = JSON.parse(stored);
+            let isValid = true;
+            if (Array.isArray(parsed)) {
+              for (let item of parsed) {
+                if (!item.id || typeof item.price !== "number") {
+                  isValid = false;
+                  break;
+                }
+              }
+              if (!isValid) {
+                // Reset cart if corrupted
+                localStorage.removeItem("cart");
+                if (cartItemsContainer) {
+                  cart = [];
+                  renderCart();
+                }
+              }
+            }
+          } catch (e) {
+            localStorage.removeItem("cart");
+          }
+        }
+      })();
+    </script>
+
+    <!-- Only one consistent cart logic - no conflicting functions -->
   </body>
 </html>
